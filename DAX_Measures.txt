@@ -1,0 +1,66 @@
+-- ZIPTTO NIGHT OWL - DAX MEASURES
+Delivered Orders = DISTINCTCOUNT(cleaned_delivered_orders[order_id])
+
+Delivered GMV = SUM(cleaned_delivered_orders[gmv])
+
+Night Orders =
+CALCULATE([Delivered Orders], cleaned_delivered_orders[period] = "Night")
+
+Day Orders =
+CALCULATE([Delivered Orders], cleaned_delivered_orders[period] = "Day")
+
+Night Order Share % =
+DIVIDE([Night Orders], [Delivered Orders], 0)
+
+Night AOV =
+DIVIDE(
+    CALCULATE([Delivered GMV], cleaned_delivered_orders[period] = "Night"),
+    [Night Orders], 0
+)
+
+Day AOV =
+DIVIDE(
+    CALCULATE([Delivered GMV], cleaned_delivered_orders[period] = "Day"),
+    [Day Orders], 0
+)
+
+On-Time Orders =
+CALCULATE(
+    [Delivered Orders],
+    FILTER(cleaned_delivered_orders,
+        cleaned_delivered_orders[delivered_minutes] <= cleaned_delivered_orders[promised_minutes]
+    )
+)
+
+On-Time % =
+DIVIDE([On-Time Orders], [Delivered Orders], 0)
+
+Night Contribution per Order =
+DIVIDE(
+    CALCULATE(SUM(contribution_fact[contribution_amount]), contribution_fact[period] = "Night"),
+    [Night Orders], 0
+)
+
+Day Contribution per Order =
+DIVIDE(
+    CALCULATE(SUM(contribution_fact[contribution_amount]), contribution_fact[period] = "Day"),
+    [Day Orders], 0
+)
+
+Night Repeat Rate % =
+DIVIDE(
+    CALCULATE(DISTINCTCOUNT(night_customer_summary[customer_id]), night_customer_summary[night_orders] >= 2),
+    DISTINCTCOUNT(night_customer_summary[customer_id]), 0
+)
+
+Refunded GMV =
+SUM(refund_fact[refunded_gmv_abs])
+
+Refund Rate % =
+DIVIDE([Refunded GMV], [Delivered GMV], 0)
+
+Night Orders per Assigned User =
+DIVIDE(
+    SUM(experiment_summary[night_orders]),
+    SUM(experiment_summary[assigned_users]), 0
+)

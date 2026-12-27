@@ -1,0 +1,19 @@
+Question,Metric,Answer,Calculation
+1,Delivered orders after cleaning,316981,COUNT delivered rows after de-duplication and test exclusion
+2,Net GMV by city (INR),"{'Bengaluru': 32123771.74, 'Mumbai': 29164027.49, 'Gurugram': 17017372.66, 'Hyderabad': 16815852.52}",Delivered GMV plus linked negative refund GMV by original-order city
+3,Night order share (%),16.890390615106547,Night delivered orders / all delivered orders since launch * 100
+4,Night AOV (INR),475.07597246361996,Night delivered GMV / night delivered orders
+4,Day AOV (INR),575.3007707278558,Day delivered GMV / day delivered orders
+5,Night on-time (%),80.31216985311659,Delivered within promised minutes / night delivered orders * 100
+5,Day on-time (%),66.58401612378188,Delivered within promised minutes / day delivered orders * 100
+6,Night contribution margin/order (INR),-21.521774515216574,Official net revenue (22% × (GMV − discount) + delivery fee) - rider - packaging - all eligible store-night costs
+6,Day contribution margin/order (INR),97.17427785265578,Official net revenue (22% × (GMV − discount) + delivery fee) - rider - packaging
+7,Most negative night contribution city,Hyderabad,City with lowest city-level night contribution per order
+8,Night repeat rate (%),85.71587867975022,Customers with 2+ night orders / customers with at least 1 night order * 100
+9,Night refund rate (%),2.718752410706824,Absolute linked refund GMV / delivered GMV * 100
+9,Day refund rate (%),1.8103980846462955,Absolute linked refund GMV / delivered GMV * 100
+10,Duplicate order rows removed,3702,Raw row count minus unique order_id count
+11,Raw UTC timestamp rows,102224,Rows where source_system is legacy_pos
+12,Night orders/user: free delivery,0.74670584889563,Night orders / all assigned users in free_delivery group
+12,Night orders/user: control,0.6501291742416994,Night orders / all assigned users in control group
+12,Experiment lift (%),14.854997818945147,((free orders/user)/(control orders/user)-1)*100

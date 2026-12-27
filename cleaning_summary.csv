@@ -1,0 +1,10 @@
+Check,Count
+Raw order rows,340249
+Unique order IDs,336547
+Duplicate rows removed,3702
+Exact duplicate rows in raw file,1133
+Test rows excluded,917
+Delivered rows retained,316981
+Refund rows retained,10005
+UTC-stamped raw rows,102224
+Unmatched refund parents,0
